@@ -1,0 +1,12 @@
+experiment*/
+archives/
+**/__pycache__/
+*.pyc
+*.tmp
+*.log
+.state.lock/
+.status.lock/
+.pytest_cache/
+.ruff_cache/
+.env.local
+.env

@@ -1,0 +1,28 @@
+# Convenience wrapper around the safety envelope (spec section 11).
+# Requires a Compose implementation that honours the deploy/resource keys below
+# (Docker Compose v2 / `docker compose up`). If yours ignores them, prefer the
+# explicit `docker run` flags in run.ps1 / run.sh instead.
+services:
+  evolution:
+    build: .
+    image: evolution-sim:latest
+    container_name: evolution-sim
+    read_only: true                 # root filesystem read-only; only the volume + tmpfs are writable
+    network_mode: "none"            # no network by default (spec section 11)
+    mem_limit: 512m
+    memswap_limit: 512m             # disallow swap beyond the memory limit
+    cpus: 1.0
+    pids_limit: 128
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64m
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - evo-experiment:/experiment
+
+volumes:
+  evo-experiment:

@@ -1,0 +1,13 @@
+experiment*/
+archives/
+command-center/
+tests/
+t/
+.pytest_cache/
+.ruff_cache/
+pyproject.toml
+**/__pycache__/
+*.pyc
+*.tmp
+.git/
+README.md

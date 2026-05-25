@@ -1,0 +1,4 @@
+# Normalize line endings: LF in the repo (and working tree) for everything, so
+# shell/Perl/Python scripts stay correct on Linux/Docker. PowerShell stays CRLF.
+* text=auto eol=lf
+*.ps1 text eol=crlf

@@ -1,0 +1,28 @@
+{
+  "_comment": "Interactive demo config for the command center: a gentle mutation rate (lush, multi-generation tree) with modest fan-out and a ~90s lifespan so the experiment stays alive for a couple of minutes and stays responsive to explore live. NOTE: keep max_children_per_organism modest -- high fan-out creates lots of short-lived candidate files on the Docker bind mount, which can saturate it and make the dashboard lag. For the fast non-interactive smoke test use config.smoke.json; for the full spec-default experiment use config.json.",
+  "mutation_rate": 0.0005,
+  "mutation_alphabet": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 \t\n;:,.<>/?!@#$%^&*()-_=+[]{}|\\\"'`~",
+  "max_generations": 8,
+  "max_children_per_organism": 20,
+  "max_total_processes": 60,
+  "max_total_disk_mb": 200,
+  "child_startup_timeout_seconds": 5,
+  "child_max_runtime_seconds": 90,
+  "minimum_viable_runtime_seconds": 1,
+  "reproduction_interval_seconds": 0.4,
+  "idle_after_reproduction": true,
+  "tick_seconds": 0.2,
+  "child_memory_mb": 256,
+  "memory_limit_mb": 512,
+  "sample_interval_seconds": 1.5,
+  "max_output_file_mb": 8,
+  "allowed_exit_codes": [
+    0
+  ],
+  "apply_rlimits": true,
+  "cleanup_failed_children": true,
+  "delete_failed_source_only": true,
+  "quarantine_failed_children": false,
+  "network_enabled": false,
+  "experiment_max_runtime_seconds": 600
+}
